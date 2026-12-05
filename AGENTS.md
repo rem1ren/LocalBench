@@ -50,6 +50,12 @@ npm.cmd run desktop:exe
 
 # Build both portable .exe and NSIS setup .exe (outputs to release/)
 npm.cmd run desktop:dist
+
+# Build macOS .dmg and .zip (run on macOS; outputs to release/)
+npm run desktop:mac
+
+# Build macOS .dmg only (run on macOS; outputs to release/)
+npm run desktop:dmg
 ```
 
 ---
@@ -71,7 +77,7 @@ npm.cmd run desktop:dist
    - No exclamation marks and no trailing periods on titles, subtitles, labels, or status lines.
    - Always apply `tabular-nums` to counts, line numbers, timestamps, and sizes.
 4. **Icons:** Exclusively `lucide-react`, `16px` (`w-4 h-4`), `strokeWidth={1.5}`, monochrome muted tone, aligned in a single column.
-5. **Windows-first shortcuts:** Display `Ctrl+K`, `Ctrl+Shift+C`, `Esc`, `↑↓`, `Enter` inside `<Keycap>` (`4px` radius).
+5. **Cross-platform shortcuts:** Display `Ctrl+K` / `Ctrl+Shift+C` on Windows/Linux and `Cmd+K` / `Cmd+Shift+C` on macOS alongside `Esc`, `↑↓`, `Enter` inside `<Keycap>` (`4px` radius).
 6. **Viewport-locked shell:** Keep the outer shell `h-screen overflow-hidden` so the `28px` bottom status bar never scrolls below the fold.
 7. **SQL formatter default:** Always keep **SQL Server (`T-SQL`)** (`tsql`) as the default SQL dialect.
 

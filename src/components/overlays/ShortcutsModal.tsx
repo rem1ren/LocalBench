@@ -1,4 +1,6 @@
+import { useMemo } from 'react';
 import { X } from 'lucide-react';
+import { getShortcutLabels } from '../../lib/platform';
 import { Keycap } from '../ui/Keycap';
 
 interface ShortcutsModalProps {
@@ -6,17 +8,19 @@ interface ShortcutsModalProps {
   onClose: () => void;
 }
 
-const SHORTCUTS: { keys: string[]; label: string; detail: string }[] = [
-  { keys: ['Ctrl+K'], label: 'Open command palette', detail: 'Jump to any tool or quick action' },
-  { keys: ['Ctrl+Shift+C'], label: 'Copy active output', detail: 'Copy primary result from the active tool' },
-  { keys: ['Esc'], label: 'Dismiss or clear', detail: 'Close an open modal or clear active input' },
-  { keys: ['?'], label: 'Keyboard shortcuts', detail: 'Show this shortcut reference' },
-  { keys: ['↑', '↓'], label: 'Navigate palette', detail: 'Move selection inside the command palette' },
-  { keys: ['Enter'], label: 'Confirm selection', detail: 'Open the highlighted tool or run action' },
-];
-
 export function ShortcutsModal({ open, onClose }: ShortcutsModalProps) {
+  const shortcuts = useMemo(() => getShortcutLabels(), []);
+
   if (!open) return null;
+
+  const items: { keys: string[]; label: string; detail: string }[] = [
+    { keys: [shortcuts.palette], label: 'Open command palette', detail: 'Jump to any tool or quick action' },
+    { keys: [shortcuts.copy], label: 'Copy active output', detail: 'Copy primary result from the active tool' },
+    { keys: ['Esc'], label: 'Dismiss or clear', detail: 'Close an open modal or clear active input' },
+    { keys: ['?'], label: 'Keyboard shortcuts', detail: 'Show this shortcut reference' },
+    { keys: ['↑', '↓'], label: 'Navigate palette', detail: 'Move selection inside the command palette' },
+    { keys: ['Enter'], label: 'Confirm selection', detail: 'Open the highlighted tool or run action' },
+  ];
 
   return (
     <div
@@ -43,7 +47,7 @@ export function ShortcutsModal({ open, onClose }: ShortcutsModalProps) {
         </header>
 
         <div className="divide-y divide-border-hairline">
-          {SHORTCUTS.map((s) => (
+          {items.map((s) => (
             <div key={s.label} className="px-4 py-3 flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <div className="text-[13px] font-medium text-text-primary">{s.label}</div>
@@ -59,7 +63,7 @@ export function ShortcutsModal({ open, onClose }: ShortcutsModalProps) {
         </div>
 
         <footer className="h-8 px-4 border-t border-border-hairline bg-surface-deep flex items-center justify-between font-mono text-[11px] text-text-muted">
-          <span>Windows default keymap</span>
+          <span>{shortcuts.keymapLabel}</span>
           <span className="flex items-center gap-1.5">
             <Keycap className="py-0">Esc</Keycap>
             <span>Close</span>

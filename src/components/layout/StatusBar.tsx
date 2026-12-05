@@ -1,4 +1,6 @@
+import { useMemo } from 'react';
 import { ShieldCheck, Check } from 'lucide-react';
+import { getShortcutLabels } from '../../lib/platform';
 import { Keycap } from '../ui/Keycap';
 
 interface StatusBarProps {
@@ -7,6 +9,8 @@ interface StatusBarProps {
 }
 
 export function StatusBar({ toast, onOpenPalette }: StatusBarProps) {
+  const shortcuts = useMemo(() => getShortcutLabels(), []);
+
   return (
     <footer className="h-7 px-4 border-t border-border-hairline bg-surface-deep flex items-center justify-between gap-4 shrink-0 select-none">
       <div className="flex items-center gap-2 min-w-0">
@@ -31,12 +35,12 @@ export function StatusBar({ toast, onOpenPalette }: StatusBarProps) {
           onClick={onOpenPalette}
           className="flex items-center gap-1.5 hover:text-text-secondary transition-colors duration-150 cursor-pointer"
         >
-          <Keycap className="py-0">Ctrl+K</Keycap>
+          <Keycap className="py-0">{shortcuts.palette}</Keycap>
           <span>Switch tool</span>
         </button>
         <span aria-hidden="true">·</span>
         <span className="flex items-center gap-1.5">
-          <Keycap className="py-0">Ctrl+Shift+C</Keycap>
+          <Keycap className="py-0">{shortcuts.copy}</Keycap>
           <span>Copy</span>
         </span>
         <span aria-hidden="true">·</span>

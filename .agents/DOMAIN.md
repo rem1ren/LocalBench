@@ -43,12 +43,12 @@ Static metadata registered for each utility in `src/tools/registry.ts`:
 - `subtitle: string` — Single-line description without a trailing period.
 - `category: ToolCategory` — One of `'encoders' | 'formatters' | 'time-pattern'`.
 - `icon: LucideIcon` — Single uniform `16px` (`1.5px` stroke) icon from `lucide-react`.
-- `keywords: string[]` — Search synonyms for `Ctrl+K` fuzzy matching (e.g., `tsql`, `mssql`, `hmac`, `epoch`).
-- `primaryActionLabel: string` — Label for the primary toolbar button / `Ctrl+Shift+C` action.
+- `keywords: string[]` — Search synonyms for `Ctrl+K` (`Cmd+K` on macOS) fuzzy matching (e.g., `tsql`, `mssql`, `hmac`, `epoch`).
+- `primaryActionLabel: string` — Label for the primary toolbar button / `Ctrl+Shift+C` (`Cmd+Shift+C` on macOS) action.
 
 ### `ToolActionHandle`
 Imperative bridge exposed by each active tool to the global shell so global shortcuts and Command Palette actions work uniformly across every tool:
-- `copyPrimary(): string | null` — Returns/copies the active tool's primary output (`Ctrl+Shift+C`).
+- `copyPrimary(): string | null` — Returns/copies the active tool's primary output (`Ctrl+Shift+C` / `Cmd+Shift+C`).
 - `clear(): void` — Resets the active tool's input (`Esc` when no modal is open).
 - `loadSample?(): void` — Populates the tool with a realistic local example.
 

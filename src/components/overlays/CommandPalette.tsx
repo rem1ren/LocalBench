@@ -3,6 +3,7 @@ import { Search, Sun, Moon, Trash2, Copy, Keyboard } from 'lucide-react';
 import type { ToolId } from '../../types/tool';
 import { TOOLS } from '../../tools/registry';
 import type { ThemeMode } from '../../hooks/useTheme';
+import { getShortcutLabels } from '../../lib/platform';
 import { Keycap } from '../ui/Keycap';
 
 interface CommandPaletteProps {
@@ -66,6 +67,7 @@ export function CommandPalette({
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const shortcuts = useMemo(() => getShortcutLabels(), []);
 
   const allItems = useMemo<PaletteItem[]>(() => {
     const toolItems: PaletteItem[] = TOOLS.map((tool) => ({
@@ -112,7 +114,7 @@ export function CommandPalette({
         group: 'Quick actions',
         label: 'Copy active output',
         description: 'Copy the current tool primary output to clipboard',
-        shortcut: 'Ctrl+Shift+C',
+        shortcut: shortcuts.copy,
         icon: Copy,
         searchText: 'copy active output clipboard',
         onSelect: () => {
@@ -124,7 +126,7 @@ export function CommandPalette({
         id: 'action:shortcuts',
         group: 'Quick actions',
         label: 'Keyboard shortcuts',
-        description: 'View all Windows keyboard shortcuts',
+        description: 'View all keyboard shortcuts',
         shortcut: '?',
         icon: Keyboard,
         searchText: 'keyboard shortcuts hotkeys help keys',
@@ -136,7 +138,7 @@ export function CommandPalette({
     ];
 
     return [...toolItems, ...quickItems];
-  }, [activeToolId, theme, onSelectTool, onClose, onToggleTheme, onClearActive, onCopyActive, onOpenShortcuts]);
+  }, [activeToolId, theme, shortcuts.copy, onSelectTool, onClose, onToggleTheme, onClearActive, onCopyActive, onOpenShortcuts]);
 
   const filtered = useMemo(() => {
     if (!query.trim()) return allItems;

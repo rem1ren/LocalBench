@@ -1,15 +1,84 @@
-import { app, BrowserWindow, Menu, session } from 'electron';
+import { app, BrowserWindow, Menu, session, type MenuItemConstructorOptions } from 'electron';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const isMac = process.platform === 'darwin';
 
 const DEV_SERVER_URL =
   process.env.VITE_DEV_SERVER_URL ??
   (process.argv.includes('--dev') ? 'http://localhost:5173' : undefined);
 
 let mainWindow: BrowserWindow | null = null;
+
+function getIconPath(): string {
+  return app.isPackaged
+    ? path.join(process.resourcesPath, 'icon.png')
+    : path.join(__dirname, '..', 'build', 'icon.png');
+}
+
+function configureApplicationMenu(): void {
+  if (!isMac) {
+    Menu.setApplicationMenu(null);
+    return;
+  }
+
+  // macOS requires an Edit menu with standard roles so Cmd+C/V/X/A/Z work in inputs.
+  const template: MenuItemConstructorOptions[] = [
+    {
+      label: app.name,
+      submenu: [
+        { role: 'about' },
+        { type: 'separator' },
+        { role: 'services' },
+        { type: 'separator' },
+        { role: 'hide' },
+        { role: 'hideOthers' },
+        { role: 'unhide' },
+        { type: 'separator' },
+        { role: 'quit' },
+      ],
+    },
+    {
+      label: 'Edit',
+      submenu: [
+        { role: 'undo' },
+        { role: 'redo' },
+        { type: 'separator' },
+        { role: 'cut' },
+        { role: 'copy' },
+        { role: 'paste' },
+        { role: 'pasteAndMatchStyle' },
+        { role: 'delete' },
+        { role: 'selectAll' },
+      ],
+    },
+    ...(!app.isPackaged
+      ? [
+          {
+            label: 'View',
+            submenu: [
+              { role: 'reload' },
+              { role: 'forceReload' },
+              { role: 'toggleDevTools' },
+            ] as MenuItemConstructorOptions[],
+          },
+        ]
+      : []),
+    {
+      label: 'Window',
+      submenu: [
+        { role: 'minimize' },
+        { role: 'zoom' },
+        { type: 'separator' },
+        { role: 'close' },
+      ],
+    },
+  ];
+
+  Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+}
 
 function isAllowedRequestUrl(rawUrl: string): boolean {
   try {
@@ -43,10 +112,6 @@ function enforceZeroNetworkPolicy(): void {
 }
 
 function createMainWindow(): void {
-  const iconPath = app.isPackaged
-    ? path.join(process.resourcesPath, 'icon.png')
-    : path.join(__dirname, '..', 'build', 'icon.png');
-
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 820,
@@ -54,7 +119,7 @@ function createMainWindow(): void {
     minHeight: 600,
     show: false,
     title: 'LocalBench',
-    icon: iconPath,
+    ...(isMac ? {} : { icon: getIconPath() }),
     backgroundColor: '#0f0f10',
     autoHideMenuBar: true,
     webPreferences: {
@@ -89,19 +154,34 @@ function createMainWindow(): void {
   }
 }
 
+app.setName('LocalBench');
+
 const gotSingleInstanceLock = app.requestSingleInstanceLock();
 
 if (!gotSingleInstanceLock) {
   app.quit();
 } else {
   app.on('second-instance', () => {
-    if (!mainWindow) return;
+    if (!mainWindow) {
+      createMainWindow();
+      return;
+    }
     if (mainWindow.isMinimized()) mainWindow.restore();
     mainWindow.focus();
   });
 
   app.whenReady().then(() => {
-    Menu.setApplicationMenu(null);
+    configureApplicationMenu();
+    if (isMac) {
+      app.setAboutPanelOptions({
+        applicationName: 'LocalBench',
+        applicationVersion: app.getVersion(),
+        copyright: 'Copyright © 2026 remiren (@rem1ren)',
+      });
+      if (!app.isPackaged && app.dock) {
+        app.dock.setIcon(getIconPath());
+      }
+    }
     enforceZeroNetworkPolicy();
     createMainWindow();
 
@@ -113,7 +193,7 @@ if (!gotSingleInstanceLock) {
   });
 
   app.on('window-all-closed', () => {
-    if (process.platform !== 'darwin') {
+    if (!isMac) {
       app.quit();
     }
   });

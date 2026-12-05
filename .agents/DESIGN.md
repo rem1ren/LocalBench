@@ -71,7 +71,7 @@ LocalBench is a fast, privacy-first, all-in-one developer toolbox that runs 100%
 - **Character:** Precise, calm, technical.
 - **World:** Calibration instruments, dark-room code editors, and mechanical keyboards.
 - **Moments:** The syntax-highlighted code/token workbench and live decoded output carry the color and craft; all surrounding chrome stays quiet.
-- **Signature:** Crisp miniature keyboard keycaps (`Ctrl+K`, `Ctrl+Shift+C`, `Esc`) styled for Windows shortcuts across search, toolbars, and the status bar.
+- **Signature:** Crisp miniature keyboard keycaps (`Ctrl+K`, `Ctrl+Shift+C`, `Esc` on Windows/Linux; `Cmd+K`, `Cmd+Shift+C`, `Esc` on macOS) across search, toolbars, and the status bar.
 
 ## Colors
 Built on a pure **Graphite** neutral ramp so engineers can look at the app for hours without visual fatigue. Surfaces remain strictly neutral; color is reserved for code syntax, active focus, and semantic status.
@@ -136,11 +136,11 @@ Follow the nested radius rule (`inner radius = outer radius - padding`, minimum 
   - *Primary:* `#ededed` background, `#141415` text.
   - *Secondary:* `#232325` background, `1px` hairline border, `#ededed` text.
   - *Ghost/Icon:* Transparent default, `#232325` on hover, `#a1a1a6` icon transitioning to `#ededed`.
-- **Keycaps (Signature Detail):** Inline `<kbd>` badge (`4px` radius, `#232325` background, `1px` hairline, `11px`–`12px` JetBrains Mono, `#a1a1a6` text, `2px 6px` padding). Default to **Windows shortcuts**: `Ctrl+K` (command palette), `Ctrl+Shift+C` (copy output), `Esc` (clear/dismiss).
+- **Keycaps (Signature Detail):** Inline `<kbd>` badge (`4px` radius, `#232325` background, `1px` hairline, `11px`–`12px` JetBrains Mono, `#a1a1a6` text, `2px 6px` padding). Adapts to the host OS (`Ctrl+K` / `Ctrl+Shift+C` on Windows/Linux; `Cmd+K` / `Cmd+Shift+C` on macOS) alongside `Esc` (clear/dismiss).
 - **Icons:** `Lucide` outline set exclusively, `16px` size, `1.5px` stroke, colored `#85858b` (never multicolored, never emojis). Fixed `16px` icon box with `8px` gap to label so every label aligns on a single vertical line.
 - **Sidebar Navigation:** `248px` fixed width. Brand mark + wordmark + quiet `6px` `#4cc38a` dot with muted mono `Local` text at top; `Ctrl+K` search trigger below; grouped tool rows (`32px` height); compact footer with theme toggle, shortcuts icon, and muted mono `0 network requests`.
 - **Workbench Cards:** Header bar (`40px` tall, `1px` bottom hairline) with sentence-case title on the left and quiet mono metadata (`248 chars`) + compact copy/paste actions on the right. Monospace code body with muted line numbers (`#85858b`).
-- **Status Bar:** Full-width `28px` bottom bar with `1px` top hairline. Left: shield icon + `Client-side only · Data stays in browser`. Right: Windows keycap hints (`Ctrl+K` Switch tool · `Ctrl+Shift+C` Copy · `Esc` Clear).
+- **Status Bar:** Full-width `28px` bottom bar with `1px` top hairline. Left: shield icon + `Client-side only · Data stays in browser`. Right: OS-aware keycap hints (`Ctrl+K` / `Cmd+K` Switch tool · `Ctrl+Shift+C` / `Cmd+Shift+C` Copy · `Esc` Clear).
 - **Motion:** Single easing curve `cubic-bezier(0.22, 1, 0.36, 1)`. `120ms`–`160ms` for hover/focus color and surface transitions (`transition-colors`), `180ms` for command palette fade/rise (`6px`). No pulsing dots, no bounce springs, no `transition-all`.
 
 ## Layout & Responsiveness

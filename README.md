@@ -13,7 +13,7 @@ Decode JWTs, convert JSON/YAML/TOML, format T-SQL, inspect diffs, compute Web Cr
 [![Privacy](https://img.shields.io/badge/Network_Requests-0-4cc38a?style=flat-square&labelColor=19191b)](#privacy--zero-network-guarantee)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-19191b?style=flat-square&labelColor=19191b)](LICENSE)
 
-[Features](#included-tools-12) · [Screenshots](#screenshots) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Quick Start](#quick-start) · [Desktop App](#windows-desktop-app) · [Documentation](#project-documentation)
+[Features](#included-tools-12) · [Screenshots](#screenshots) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Quick Start](#quick-start) · [Desktop App](#desktop-app-windows--macos) · [Documentation](#project-documentation)
 
 <br />
 
@@ -29,9 +29,9 @@ Software engineers routinely paste sensitive bearer tokens, connection configs, 
 
 - **Zero runtime network requests** — No backend, no telemetry, no analytics, and no external CDN or Google Fonts requests. Fonts (`Geist` and `JetBrains Mono`) and icons (`lucide-react`) are bundled directly into the static build.
 - **Native browser cryptography** — JWT signature verification (`HS256`/`HS384`/`HS512`, `RS*`, `ES*`), `SHA` digests, `HMAC`, and random identifiers run on the native Web Crypto API (`crypto.subtle` and `crypto.getRandomValues`).
-- **Keyboard-first workflow** — Jump between all 12 tools and quick actions with `Ctrl+K`, copy outputs with `Ctrl+Shift+C`, and clear active editors with `Esc`.
+- **Keyboard-first workflow** — Jump between all 12 tools and quick actions with `Ctrl+K` (`Cmd+K` on macOS), copy outputs with `Ctrl+Shift+C` (`Cmd+Shift+C` on macOS), and clear active editors with `Esc`.
 - **Calm Graphite interface** — Pure neutral Dark and Light Graphite themes with resizable split panes, syntax highlighting, `tabular-nums`, and a viewport-locked status bar.
-- **Zero-cost static hosting & desktop build** — Compiles to a pure static bundle deployable anywhere (Cloudflare Pages, GitHub Pages, Netlify, or local `vite preview`), or packages into a standalone Windows `.exe` via Electron.
+- **Zero-cost static hosting & desktop build** — Compiles to a pure static bundle deployable anywhere (Cloudflare Pages, GitHub Pages, Netlify, or local `vite preview`), or packages into standalone Windows (`.exe`) and macOS (`.dmg` / `.zip`) desktop apps via Electron.
 
 ---
 
@@ -96,15 +96,15 @@ Software engineers routinely paste sensitive bearer tokens, connection configs, 
 
 ## Keyboard Shortcuts
 
-LocalBench uses Windows shortcuts by default (`Cmd` also works on macOS for `K` and `Shift+C`).
+LocalBench automatically adapts its shortcuts and keycap hints to your operating system (Windows/Linux `Ctrl` or macOS `Cmd`).
 
-| Shortcut | Action |
-| --- | --- |
-| `Ctrl+K` | Open or close the Command Palette (fuzzy search all 12 tools + quick actions) |
-| `Ctrl+Shift+C` | Copy the active tool's primary output to clipboard |
-| `Esc` | Dismiss an open modal/drawer, or clear the active tool input |
-| `?` | Open the Keyboard Shortcuts reference modal |
-| `↑` / `↓` / `Enter` | Navigate and select items inside the Command Palette |
+| Windows / Linux | macOS | Action |
+| --- | --- | --- |
+| `Ctrl+K` | `Cmd+K` | Open or close the Command Palette (fuzzy search all 12 tools + quick actions) |
+| `Ctrl+Shift+C` | `Cmd+Shift+C` | Copy the active tool's primary output to clipboard |
+| `Esc` | `Esc` | Dismiss an open modal/drawer, or clear the active tool input |
+| `?` | `?` | Open the Keyboard Shortcuts reference modal |
+| `↑` / `↓` / `Enter` | `↑` / `↓` / `Enter` | Navigate and select items inside the Command Palette |
 
 Preferences (Dark/Light theme, pinned sidebar tools, last active tool, and preferred SQL dialect) are stored locally in `localStorage` under the `localbench:*` namespace.
 
@@ -155,17 +155,27 @@ Open `http://localhost:5173` in your browser.
 | `npm run electron:dev` | Launch the Electron desktop app against the Vite dev server |
 | `npm run desktop:exe` | Build a standalone portable Windows `.exe` in `release/` |
 | `npm run desktop:dist` | Build both portable `.exe` and NSIS installer `.exe` in `release/` |
+| `npm run desktop:mac` | Build macOS `.dmg` and `.zip` (`arm64` + `x64`) in `release/` (run on macOS) |
+| `npm run desktop:dmg` | Build macOS `.dmg` (`arm64` + `x64`) in `release/` (run on macOS) |
 
-### Windows Desktop App
+### Desktop App (Windows & macOS)
 
-LocalBench can also be run or packaged as an offline Windows desktop application using Electron (`electron/` and `electron-builder.yml`):
+LocalBench can also be run or packaged as an offline desktop application for Windows and macOS using Electron (`electron/` and `electron-builder.yml`):
 
 ```powershell
-# Run in desktop development mode
+# Windows: run in desktop development mode
 npm.cmd run electron:dev
 
-# Package standalone portable .exe into release/
+# Windows: package standalone portable .exe into release/
 npm.cmd run desktop:exe
+```
+
+```bash
+# macOS: run in desktop development mode
+npm run electron:dev
+
+# macOS (Apple Silicon & Intel): package .dmg and .zip into release/
+npm run desktop:mac
 ```
 
 ---
@@ -174,7 +184,7 @@ npm.cmd run desktop:exe
 
 - **Framework:** React 19 + TypeScript (strict mode)
 - **Build Tool:** Vite 6 (with split vendor chunks for React, parsers, and `sql-formatter`)
-- **Desktop Packaging:** Electron + `electron-builder` (Windows portable & NSIS installer)
+- **Desktop Packaging:** Electron + `electron-builder` (Windows portable & NSIS `.exe`, macOS `arm64`/`x64` `.dmg` & `.zip`)
 - **Styling:** Tailwind CSS v4 with semantic CSS custom properties for Graphite Dark/Light themes
 - **Fonts & Icons:** `@fontsource/geist`, `@fontsource/jetbrains-mono`, `lucide-react`
 - **Parsing Libraries:** `sql-formatter`, `js-yaml`, `smol-toml`, `diff`
