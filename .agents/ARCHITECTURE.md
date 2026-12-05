@@ -138,7 +138,7 @@ Each tool registers `{ copyPrimary, clear, loadSample }` with `App.tsx` via a li
 ### Web (Static Hosting)
 Running `npm.cmd run build` outputs a self-contained static directory in `dist/`. Deploy directly to:
 - **Cloudflare Pages:** Build command `npm run build`, output directory `dist`.
-- **GitHub Pages:** Static workflow publishing `dist/`.
+- **GitHub Pages:** Static workflow ([`.github/workflows/pages.yml`](../.github/workflows/pages.yml)) publishing `dist/` from the `production` branch.
 - **Netlify:** Publish directory `dist`.
 
 ### Desktop (Windows `.exe`)

@@ -188,7 +188,7 @@ npm.cmd run desktop:exe
 
 - **Cloudflare Pages:** Connect the repository, set build command to `npm run build`, and output directory to `dist`.
 - **Netlify:** Set build command to `npm run build` and publish directory to `dist`.
-- **GitHub Pages:** Publish the `dist/` artifact via GitHub Actions (`actions/upload-pages-artifact` + `actions/deploy-pages`).
+- **GitHub Pages:** Automated via [.github/workflows/pages.yml](.github/workflows/pages.yml) on pushes to the `production` branch (`actions/upload-pages-artifact` + `actions/deploy-pages`).
 
 ---
 
