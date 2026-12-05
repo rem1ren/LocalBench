@@ -67,10 +67,11 @@ export function App() {
 
   const handleSelectTool = useCallback(
     (id: ToolId) => {
+      if (id === activeTool.id) return;
       setHeaderActions(null);
       setActiveToolId(id);
     },
-    [setActiveToolId]
+    [activeTool.id, setActiveToolId]
   );
 
   const handleCopyActive = useCallback(() => {
