@@ -16,7 +16,9 @@
     "electron:dev": "concurrently -k \"npm run dev\" \"wait-on http://localhost:5173 && npm run electron:build && electron . --dev\"",
     "desktop:build": "npm run build && npm run electron:build",
     "desktop:exe": "npm run desktop:build && electron-builder --win portable",
-    "desktop:dist": "npm run desktop:build && electron-builder --win"
+    "desktop:dist": "npm run desktop:build && electron-builder --win",
+    "desktop:mac": "npm run desktop:build && electron-builder --mac",
+    "desktop:dmg": "npm run desktop:build && electron-builder --mac dmg"
   },
   "dependencies": {
     "@fontsource/geist": "^5.2.5",

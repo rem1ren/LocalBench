@@ -1,7 +1,9 @@
+import { useMemo } from 'react';
 import { Terminal, Search, Sun, Moon, Keyboard, Lock, X } from 'lucide-react';
 import type { ToolId } from '../../types/tool';
 import { TOOLS, TOOL_BY_ID, TOOL_CATEGORIES } from '../../tools/registry';
 import type { ThemeMode } from '../../hooks/useTheme';
+import { getShortcutLabels } from '../../lib/platform';
 import { Keycap } from '../ui/Keycap';
 
 interface SidebarProps {
@@ -27,6 +29,7 @@ export function Sidebar({
   mobileOpen,
   onCloseMobile,
 }: SidebarProps) {
+  const shortcuts = useMemo(() => getShortcutLabels(), []);
   const pinnedSet = new Set(pinnedIds);
   const pinnedTools = pinnedIds
     .map((id) => TOOL_BY_ID[id])
@@ -77,7 +80,7 @@ export function Sidebar({
             <Search className="w-4 h-4 text-text-muted shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span className="truncate">Search tools</span>
           </span>
-          <Keycap>Ctrl+K</Keycap>
+          <Keycap>{shortcuts.palette}</Keycap>
         </button>
       </div>
 

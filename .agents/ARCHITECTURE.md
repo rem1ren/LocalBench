@@ -37,7 +37,7 @@ LocalBench is a **zero-backend Single Page Application (SPA)** built with Vite, 
 | Fonts (self-hosted) | **`@fontsource/geist` & `@fontsource/jetbrains-mono`** | Bundled locally inside `dist/assets/` — guarantees **0 external Google Fonts requests** |
 | Data / Parsing libs | `js-yaml`, `smol-toml`, `diff`, `sql-formatter` | Mature, lightweight, pure client-side libraries |
 | Cryptography & IDs | Native **Web Crypto API** (`crypto.subtle`, `crypto.getRandomValues`) | Zero dependencies for SHA-1/256/384/512, HMAC, JWT verification, UUID v4/v7, ULID, NanoID |
-| Desktop shell (optional) | **Electron + electron-builder** | Packages the same `dist/` bundle into standalone Windows `.exe` binaries (portable & NSIS) with zero user runtime dependencies |
+| Desktop shell (optional) | **Electron + electron-builder** | Packages the same `dist/` bundle into standalone Windows `.exe` (portable & NSIS) and macOS `.dmg` / `.zip` (`arm64` & `x64`) binaries with zero user runtime dependencies |
 
 ---
 
@@ -56,7 +56,7 @@ LocalBench/
 ├── tsconfig.json
 ├── tsconfig.electron.json        # TypeScript config for Electron main & preload
 ├── vite.config.ts
-├── electron-builder.yml          # Windows portable & NSIS .exe packaging config
+├── electron-builder.yml          # Windows (.exe) & macOS (.dmg/.zip) packaging config
 ├── build/
 │   └── icon.png                  # 512x512 Graphite app icon
 ├── electron/
@@ -67,6 +67,7 @@ LocalBench/
     ├── index.css                 # Graphite theme CSS variables, Tailwind, keycap & scrollbar rules
     ├── App.tsx                   # AppShell state, keyboard bindings, modals, toast feedback
     ├── types/
+    │   ├── desktop.d.ts          # Window.localbenchDesktop Electron preload typing
     │   └── tool.ts               # ToolId, ToolCategory, ToolDefinition, ToolActionHandle
     ├── hooks/
     │   ├── useLocalStorage.ts    # Safe JSON-backed localStorage hook
@@ -91,6 +92,7 @@ LocalBench/
     │   ├── crypto.ts             # Web Crypto SHA/HMAC + JWT HS256/384/512 verification
     │   ├── ids.ts                # UUID v4, UUID v7, ULID, NanoID generators + inspector
     │   ├── cron.ts               # 5-field cron parser, English explainer, next-N run calculator
+    │   ├── platform.ts           # OS detection & Windows/macOS shortcut labels
     │   └── highlight.ts          # Lightweight syntax tokenizers (JSON, YAML, TOML, SQL, JWT)
     └── tools/
         ├── registry.ts           # Single source of truth for all 12 tools & metadata
@@ -141,8 +143,10 @@ Running `npm.cmd run build` outputs a self-contained static directory in `dist/`
 - **GitHub Pages:** Static workflow ([`.github/workflows/pages.yml`](../.github/workflows/pages.yml)) publishing `dist/` from the `production` branch.
 - **Netlify:** Publish directory `dist`.
 
-### Desktop (Windows `.exe`)
-The Electron wrapper packages the same `dist/` frontend alongside `dist-electron/` (`electron/main.ts` + `electron/preload.cts`), enforcing `contextIsolation: true`, `sandbox: true`, `nodeIntegration: false`, and a `session.defaultSession.webRequest` block on all non-local requests.
-- `npm.cmd run electron:dev` — Run Vite dev server + Electron window together.
+### Desktop (Windows `.exe` & macOS `.dmg` / `.zip`)
+The Electron wrapper packages the same `dist/` frontend alongside `dist-electron/` (`electron/main.ts` + `electron/preload.cts`), enforcing `contextIsolation: true`, `sandbox: true`, `nodeIntegration: false`, and a `session.defaultSession.webRequest` block on all non-local requests. On macOS (`darwin`), `electron/main.ts` configures a standard application menu (including the `Edit` menu required for native `Cmd+C`/`Cmd+V`/`Cmd+X`/`Cmd+A` in inputs) while keeping the menu bar hidden on Windows/Linux.
+- `npm run electron:dev` — Run Vite dev server + Electron window together.
 - `npm.cmd run desktop:exe` — Build a standalone portable `.exe` in `release/`.
 - `npm.cmd run desktop:dist` — Build both portable `.exe` and NSIS setup `.exe` in `release/`.
+- `npm run desktop:mac` — Build macOS `.dmg` and `.zip` (`arm64` + `x64`) in `release/` (run on macOS).
+- `npm run desktop:dmg` — Build macOS `.dmg` (`arm64` + `x64`) in `release/` (run on macOS).

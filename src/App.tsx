@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef, type ReactNode } from 'react';
 import type { ToolActionHandle, ToolId } from './types/tool';
 import { DEFAULT_PINNED_TOOLS, TOOL_BY_ID } from './tools/registry';
+import { isMacOS } from './lib/platform';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useTheme } from './hooks/useTheme';
 import { Sidebar } from './components/layout/Sidebar';
@@ -97,16 +98,21 @@ export function App() {
           target.tagName === 'SELECT' ||
           target.isContentEditable);
 
+      const isMac = isMacOS();
+      const primaryModifier = isMac
+        ? e.metaKey && !e.ctrlKey && !e.altKey
+        : (e.ctrlKey || e.metaKey) && !e.altKey;
+
       // Ctrl+K / Cmd+K -> Command Palette
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      if (primaryModifier && !e.shiftKey && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setShortcutsOpen(false);
         setPaletteOpen((open) => !open);
         return;
       }
 
-      // Ctrl+Shift+C -> Copy primary output
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
+      // Ctrl+Shift+C / Cmd+Shift+C -> Copy primary output
+      if (primaryModifier && e.shiftKey && e.key.toLowerCase() === 'c') {
         e.preventDefault();
         handleCopyActive();
         return;

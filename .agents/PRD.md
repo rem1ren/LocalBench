@@ -7,7 +7,7 @@ LocalBench is a fast, keyboard-first, privacy-preserving developer toolbox that 
 
 ### Principles
 - **Zero network requests at runtime:** No telemetry, no analytics, no remote API calls, and no external font/CDN fetches once bundled. All computation executes in-browser via standard Web APIs and bundled libraries.
-- **Keyboard-first (Windows default):** Primary shortcuts use Windows keycaps (`Ctrl+K`, `Ctrl+Shift+C`, `Esc`, `↑`/`↓`, `Enter`).
+- **Keyboard-first (Windows, Linux & macOS):** Primary shortcuts adapt by OS (`Ctrl+K`, `Ctrl+Shift+C` on Windows/Linux; `Cmd+K`, `Cmd+Shift+C` on macOS) alongside `Esc`, `↑`/`↓`, `Enter`.
 - **Calm, zero-slop UI:** Adheres strictly to `.agents/DESIGN.md` — pure Graphite dark/light surfaces, `Geist` + `JetBrains Mono`, sentence-case copy, `4px` spacing grid, uniform `16px` Lucide icons, and no gradients, glows, or emojis.
 - **Zero-cost static hosting:** Builds to a static bundle deployable on Cloudflare Pages, GitHub Pages, or Netlify with no backend.
 
@@ -24,7 +24,7 @@ LocalBench is a fast, keyboard-first, privacy-preserving developer toolbox that 
 - **Viewport lock (`h-screen`):** Desktop shell fills `100vh` without outer page scrolling; panes scroll internally so the `28px` status bar remains permanently visible at the bottom.
 - **Left Sidebar (`248px` desktop; slide-over drawer `< 1024px`):**
   - Brand bar: terminal icon + `LocalBench` wordmark + `#4cc38a` `6px` dot + `Local`.
-  - Command bar trigger: `Search tools` with right-aligned `Ctrl+K` keycap.
+  - Command bar trigger: `Search tools` with right-aligned `Ctrl+K` (`Cmd+K` on macOS) keycap.
   - Grouped navigation (32px rows, single aligned icon column):
     - **Pinned** (dynamic, persisted in `localStorage`; defaults to `JWT decoder` and `JSON to YAML`).
     - **Encoders:** `Base64`, `URL encode`, `UUID & ULID`, `Hash generator`.
@@ -36,11 +36,11 @@ LocalBench is a fast, keyboard-first, privacy-preserving developer toolbox that 
   - Right: tool-specific secondary actions (`Sample`, `Clear`, toggles) and primary action (`#ededed` on `#141415` in dark mode).
 - **Bottom Status Bar (`28px`):**
   - Left: shield-check icon + `Client-side only · Data stays in browser`.
-  - Right: Windows keycap hints (`Ctrl+K` Switch tool · `Ctrl+Shift+C` Copy · `Esc` Clear).
+  - Right: OS-aware keycap hints (`Ctrl+K` / `Cmd+K` Switch tool · `Ctrl+Shift+C` / `Cmd+Shift+C` Copy · `Esc` Clear).
 
 ### 3.2 Global Keyboard Shortcuts & Modals
-- `Ctrl+K`: Open/close the **Command Palette** modal (`560px`, centered). Fuzzy-searches all 12 tools (by title, category, keywords, description) plus quick actions (`Toggle light / dark theme`, `Clear active input`, `Copy active output`, `Open keyboard shortcuts`). Full `↑`/`↓`/`Enter`/`Esc` keyboard control.
-- `Ctrl+Shift+C`: Trigger the active tool's primary copy action with brief visual confirmation (`Copied`).
+- `Ctrl+K` (`Cmd+K` on macOS): Open/close the **Command Palette** modal (`560px`, centered). Fuzzy-searches all 12 tools (by title, category, keywords, description) plus quick actions (`Toggle light / dark theme`, `Clear active input`, `Copy active output`, `Open keyboard shortcuts`). Full `↑`/`↓`/`Enter`/`Esc` keyboard control.
+- `Ctrl+Shift+C` (`Cmd+Shift+C` on macOS): Trigger the active tool's primary copy action with brief visual confirmation (`Copied`).
 - `Esc`: Close open modal/drawer first; otherwise clear the active tool's input when focused in the workspace.
 - `?` (when not typing in an input/textarea): Open the **Keyboard Shortcuts** modal.
 
@@ -167,4 +167,4 @@ LocalBench is a fast, keyboard-first, privacy-preserving developer toolbox that 
 1. All 12 tools work offline with realistic default samples and graceful empty/error states.
 2. Zero outbound network requests after page load (verified in browser DevTools / production bundle).
 3. Zero TypeScript errors (`tsc --noEmit`) and clean production build (`vite build`).
-4. Visual compliance with `.agents/DESIGN.md` and `unslop` checklist (Graphite surfaces, sentence case, `tabular-nums`, Windows keycaps, no gradients/glows/emojis, pinned `28px` status bar).
+4. Visual compliance with `.agents/DESIGN.md` and `unslop` checklist (Graphite surfaces, sentence case, `tabular-nums`, OS-appropriate keycaps, no gradients/glows/emojis, pinned `28px` status bar).
