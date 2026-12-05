@@ -1,7 +1,7 @@
 {
   "name": "localbench",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "remiren (@rem1ren)",
   "license": "AGPL-3.0",
   "type": "module",
