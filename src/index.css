@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root,
+.dark {
+  color-scheme: dark;
+  --surface-deep: #0f0f10;
+  --bg-canvas: #141415;
+  --surface-card: #19191b;
+  --surface-raised: #232325;
+  --border-hairline: rgba(237, 237, 237, 0.08);
+  --border-strong: rgba(237, 237, 237, 0.14);
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a6;
+  --text-muted: #85858b;
+  --primary-bg: #ededed;
+  --primary-fg: #141415;
+  --accent: #38bdf8;
+  --positive: #4cc38a;
+  --negative: #e5484d;
+  --syntax-header: #e87a70;
+  --syntax-payload: #7aa2f7;
+  --syntax-signature: #4cc38a;
+  --syntax-number: #d8a657;
+  --diff-add-bg: rgba(76, 195, 138, 0.1);
+  --diff-add-word: rgba(76, 195, 138, 0.28);
+  --diff-del-bg: rgba(229, 72, 77, 0.1);
+  --diff-del-word: rgba(229, 72, 77, 0.28);
+  --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --card-shadow: none;
+  --modal-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
+.light {
+  color-scheme: light;
+  --surface-deep: #f4f4f5;
+  --bg-canvas: #fafafa;
+  --surface-card: #ffffff;
+  --surface-raised: #f4f4f5;
+  --border-hairline: rgba(23, 23, 23, 0.08);
+  --border-strong: rgba(23, 23, 23, 0.16);
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --primary-bg: #171717;
+  --primary-fg: #ffffff;
+  --accent: #0284c7;
+  --positive: #16a34a;
+  --negative: #dc2626;
+  --syntax-header: #c84b31;
+  --syntax-payload: #2563eb;
+  --syntax-signature: #16a34a;
+  --syntax-number: #b45309;
+  --diff-add-bg: rgba(22, 163, 74, 0.09);
+  --diff-add-word: rgba(22, 163, 74, 0.24);
+  --diff-del-bg: rgba(220, 38, 38, 0.09);
+  --diff-del-word: rgba(220, 38, 38, 0.24);
+  --inset-highlight: none;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --modal-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+@theme {
+  --color-surface-deep: var(--surface-deep);
+  --color-bg-canvas: var(--bg-canvas);
+  --color-surface-card: var(--surface-card);
+  --color-surface-raised: var(--surface-raised);
+  --color-border-hairline: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-primary-bg: var(--primary-bg);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-syntax-header: var(--syntax-header);
+  --color-syntax-payload: var(--syntax-payload);
+  --color-syntax-signature: var(--syntax-signature);
+  --color-syntax-number: var(--syntax-number);
+
+  --font-sans: "Geist", "IBM Plex Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-keycap: 4px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  * {
+    border-color: var(--border-hairline);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.active-row-highlight {
+  box-shadow: var(--inset-highlight);
+}
+
+.workbench-card {
+  box-shadow: var(--card-shadow);
+}
+
+.modal-elevation {
+  box-shadow: var(--modal-shadow);
+}
+
+/* Quiet custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 140ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
