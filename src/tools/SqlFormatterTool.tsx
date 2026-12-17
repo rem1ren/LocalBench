@@ -212,26 +212,28 @@ export function SqlFormatterTool({ onRegisterActions, onNotify, setHeaderActions
             </div>
           }
         >
-          <div className="h-full overflow-auto bg-surface-deep/60 flex">
-            {formatted.output ? (
-              <>
-                <div
-                  aria-hidden="true"
-                  className="w-11 py-3 pr-2.5 pl-2 text-right font-mono text-[12px] leading-[21px] text-text-muted/70 tabular-nums select-none border-r border-border-hairline bg-surface-deep/80 shrink-0"
-                >
-                  {formatted.output.split('\n').map((_, i) => (
-                    <div key={i}>{i + 1}</div>
-                  ))}
+          <div className="h-full overflow-auto bg-surface-deep/60">
+            <div className="flex min-h-full">
+              {formatted.output ? (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="w-11 py-3 pr-2.5 pl-2 text-right font-mono text-[12px] leading-[21px] text-text-muted/70 tabular-nums select-none border-r border-border-hairline bg-surface-deep/80 shrink-0"
+                  >
+                    {formatted.output.split('\n').map((_, i) => (
+                      <div key={i}>{i + 1}</div>
+                    ))}
+                  </div>
+                  <pre className="flex-1 min-w-0 p-3 m-0 font-mono text-[13px] leading-[21px] overflow-x-auto overflow-y-hidden">
+                    {highlightSql(formatted.output)}
+                  </pre>
+                </>
+              ) : (
+                <div className="p-4 font-mono text-[12px] text-text-muted">
+                  {formatted.error ?? 'Formatted SQL will appear here'}
                 </div>
-                <pre className="flex-1 p-3 m-0 font-mono text-[13px] overflow-x-auto">
-                  {highlightSql(formatted.output)}
-                </pre>
-              </>
-            ) : (
-              <div className="p-4 font-mono text-[12px] text-text-muted">
-                {formatted.error ?? 'Formatted SQL will appear here'}
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </Card>
       }
