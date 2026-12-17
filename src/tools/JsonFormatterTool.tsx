@@ -324,18 +324,20 @@ export function JsonFormatterTool({ onRegisterActions, onNotify, setHeaderAction
               {parsed.minified}
             </div>
           ) : (
-            <div className="h-full overflow-auto bg-surface-deep/60 flex">
-              <div
-                aria-hidden="true"
-                className="w-11 py-3 pr-2.5 pl-2 text-right font-mono text-[12px] leading-[21px] text-text-muted/70 tabular-nums select-none border-r border-border-hairline bg-surface-deep/80 shrink-0"
-              >
-                {parsed.formatted.split('\n').map((_, i) => (
-                  <div key={i}>{i + 1}</div>
-                ))}
+            <div className="h-full overflow-auto bg-surface-deep/60">
+              <div className="flex min-h-full">
+                <div
+                  aria-hidden="true"
+                  className="w-11 py-3 pr-2.5 pl-2 text-right font-mono text-[12px] leading-[21px] text-text-muted/70 tabular-nums select-none border-r border-border-hairline bg-surface-deep/80 shrink-0"
+                >
+                  {parsed.formatted.split('\n').map((_, i) => (
+                    <div key={i}>{i + 1}</div>
+                  ))}
+                </div>
+                <pre className="flex-1 min-w-0 p-3 m-0 font-mono text-[13px] leading-[21px] overflow-x-auto overflow-y-hidden">
+                  {highlightJson(parsed.formatted)}
+                </pre>
               </div>
-              <pre className="flex-1 p-3 m-0 font-mono text-[13px] overflow-x-auto">
-                {highlightJson(parsed.formatted)}
-              </pre>
             </div>
           )}
         </Card>
